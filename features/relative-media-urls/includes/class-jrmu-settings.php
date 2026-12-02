@@ -241,7 +241,6 @@ class JRMU_Settings {
 		return $host ? $host : '';
 	}
 
-
 	/**
 	 * 清洗反向代理源站 URL，仅保留 scheme、host、port 和可选子目录路径。
 	 *
@@ -291,16 +290,4 @@ class JRMU_Settings {
 		return untrailingslashit( strtolower( $parts['scheme'] ) . '://' . $host . $port . $path );
 	}
 
-	/**
-	 * 获取当前请求 URL。
-	 *
-	 * @return string
-	 */
-	public static function current_admin_url() {
-		$scheme = is_ssl() ? 'https' : 'http';
-		$host   = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		$uri    = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-
-		return $host ? $scheme . '://' . $host . $uri : admin_url( 'admin.php?page=' . JRMU_MENU_SLUG );
-	}
 }

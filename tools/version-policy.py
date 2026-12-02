@@ -92,6 +92,19 @@ def check():
     release_note = ROOT / ('RELEASE_NOTES_' + version + '.md')
     if not release_note.is_file():
         fail('当前版本没有对应的发布说明 ' + str(release_note.name))
+    obsolete_notes = sorted(p.name for p in ROOT.glob('RELEASE_NOTES_*.md') if p != release_note)
+    if obsolete_notes:
+        fail('根目录仅保留当前版本发布说明；请删除历史副本：' + ', '.join(obsolete_notes))
+
+    # Verify relative documentation links without fetching external sites.
+    for doc in [ROOT / 'README.md', *sorted((ROOT / 'docs').rglob('*.md'))]:
+        for target in re.findall(r'\]\(([^)\s]+)\)', doc.read_text(encoding='utf-8')):
+            if target.startswith(('#', 'http://', 'https://', 'mailto:')):
+                continue
+            path = target.split('#', 1)[0]
+            if path and not (doc.parent / path).exists():
+                fail('文档链接不存在：{} -> {}'.format(doc.relative_to(ROOT), target))
+
     first = release_note.read_text(encoding='utf-8').splitlines()[0]
     if not re.fullmatch(r'<!-- release-title: [^<>]+ -->', first):
         fail('当前发布说明缺少中文 Release 标题')

@@ -297,11 +297,6 @@ class JRMU_Domain_Adapter {
 		return strtolower( $raw_host );
 	}
 
-	/** 当前 Host，不含端口。 */
-	public function get_current_host_without_port() {
-		return $this->normalize_host( $this->get_current_host_with_port() );
-	}
-
 	/** 当前协议。 */
 	public function get_current_scheme() {
 		$options = JRMU_Settings::get_options();
@@ -404,11 +399,6 @@ class JRMU_Domain_Adapter {
 			'allowed_hosts'    => $this->get_allowed_domain_hosts(),
 			'source_hosts'     => $this->get_rewrite_source_hosts(),
 		);
-	}
-
-	/** 统计可改写站内绝对链接。 */
-	public function count_rewriteable_urls( $content ) {
-		return count( $this->get_rewriteable_url_samples( $content, 999999, 'https://example.com' ) );
 	}
 
 	/** 样本。 */

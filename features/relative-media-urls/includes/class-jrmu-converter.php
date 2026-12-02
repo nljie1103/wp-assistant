@@ -383,13 +383,6 @@ class JRMU_Converter {
 	}
 
 	/**
-	 * 统计可转换绝对媒体 URL。
-	 */
-	public function count_convertible_urls( $content ) {
-		return count( $this->get_convertible_url_samples( $content, 999999 ) );
-	}
-
-	/**
 	 * 获取可转换 URL 样本。
 	 */
 	public function get_convertible_url_samples( $content, $limit = 5 ) {
