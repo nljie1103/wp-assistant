@@ -58,7 +58,7 @@ function is_feed() { return false; }
 function is_search() { return false; }
 function is_singular( $post_type = null ) { return ! array_key_exists('test_is_singular', $GLOBALS) || ! empty($GLOBALS['test_is_singular']); }
 function post_password_required( $post ) { return '' !== $post->post_password && empty( $GLOBALS['test_password_valid'] ); }
-function current_user_can( $capability, ...$args ) { return ! empty( $GLOBALS['test_user_can_edit'] ); }
+function current_user_can( $capability, ...$args ) { if ( isset( $GLOBALS['test_user_capabilities'] ) ) { return ! empty( $GLOBALS['test_user_capabilities'][ $capability ] ); } return ! empty( $GLOBALS['test_user_can_edit'] ); }
 function wp_get_post_categories( $post_id ) { return array(); }
 function check_ajax_referer( $action, $field ) { return true; }
 function wp_send_json_error( $data, $code = 200 ) { throw new Test_Ajax_Response( false, $data, $code ); }

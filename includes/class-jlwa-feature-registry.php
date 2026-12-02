@@ -103,7 +103,7 @@ class JLWA_Feature_Registry {
 				'version'     => JLWA_VERSION,
 				'entry_class' => 'JLWA_Anti_Scraping_Feature',
 				'bootstrap'   => JLWA_PLUGIN_DIR . 'features/anti-scraping/bootstrap.php',
-				'description' => '严格限制 WordPress REST 文章导出、RSS、oEmbed 与 XML-RPC，无登录豁免；可独立开关。',
+				'description' => '限制非授权用户读取 WordPress REST 内容，保留编辑权限；RSS、oEmbed 与 XML-RPC 可独立开关。',
 				'eyebrow'     => 'CONTENT EXPORT PROTECTION',
 				'standalone'  => array(),
 			),

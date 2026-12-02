@@ -4,7 +4,7 @@ Tags: wordpress, anti-debug, devtools protection, ai summary, media urls, effect
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 7. 登录安全：彩虹聚合 OAuth 登录可按风险触发 Turnstile，后端 Siteverify 校验与单次短期授权；可选 WordPress 原生密码登录与自定义动态路径保护，默认关闭、不要求 CF 代理，不影响原 OAuth 回调。
 
-8. 反采集防护：内置严格内容 REST API、RSS、oEmbed、XML-RPC 关闭选项，所有用户包括管理员不豁免，默认关闭；严苛模式可能影响 Gutenberg，启用前需确认。
+8. 反采集防护：限制游客及无编辑权限的登录用户读取 WordPress REST 内容；已认证的编辑人员及管理员保留原生权限。RSS、oEmbed、XML-RPC 独立控制，默认关闭。
 
 == Installation ==
 
@@ -43,6 +43,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 旧设置会继续沿用；本插件不会在升级时删除现有文章、媒体、AI 缓存或配置。
 
 == Changelog ==
+
+= 3.2.4 =
+* 修复反采集导致 WordPress 编辑器无法正常发布文章的问题，按已认证用户的真实编辑权限豁免内容 REST 读取，普通会员和游客仍返回 403。
+* 移除破坏编辑器的严格模式确认，沿用已保存开关；其他反采集规则保持独立。
 
 = 3.2.0 =
 * 修复首次激活或重新激活时 AI 摘要旧版单字段 api_key 被删除却未迁移的问题；先用模块原有迁移机制转换到按模型/服务商保存的密钥映射，再保存默认设置。
